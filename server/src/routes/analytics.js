@@ -22,9 +22,12 @@ router.get('/summary', async (req, res, next) => {
     ]);
 
     const roadmapMap = new Map(roadmaps.map((r) => [String(r._id), r]));
+    const validCheckpoints = checkpoints.filter((c) =>
+      roadmapMap.has(String(c.roadmapId))
+    );
 
-    const totalCheckpoints = checkpoints.length;
-    const completedCheckpointsList = checkpoints.filter((c) => c.isCompleted);
+    const totalCheckpoints = validCheckpoints.length;
+    const completedCheckpointsList = validCheckpoints.filter((c) => c.isCompleted);
     const completedCheckpoints = completedCheckpointsList.length;
     const overallCompletionRate =
       totalCheckpoints === 0 ? 0 : Math.round((completedCheckpoints / totalCheckpoints) * 100);
@@ -99,9 +102,9 @@ router.get('/summary', async (req, res, next) => {
       categoryStats.get(rm.category).roadmapsCount += 1;
     }
 
-    for (const cp of checkpoints) {
+    for (const cp of validCheckpoints) {
       const rm = roadmapMap.get(String(cp.roadmapId));
-      const cat = rm ? rm.category : 'Personal';
+      const cat = rm.category;
       if (!categoryStats.has(cat)) {
         categoryStats.set(cat, {
           category: cat,
@@ -131,8 +134,8 @@ router.get('/summary', async (req, res, next) => {
           id: c._id,
           title: c.title,
           roadmapId: c.roadmapId,
-          roadmapTitle: rm ? rm.title : 'Roadmap',
-          category: rm ? rm.category : 'Personal',
+          roadmapTitle: rm.title,
+          category: rm.category,
           priority: c.priority,
           completedAt: c.completedAt,
         };

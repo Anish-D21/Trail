@@ -47,7 +47,7 @@ function ProtectedWorkspace() {
   };
 
   return (
-    <AppShell onNewRoadmap={() => setNewModalOpen(true)}>
+    <AppShell key={user.id} onNewRoadmap={() => setNewModalOpen(true)}>
       <Routes>
         <Route
           path="/"

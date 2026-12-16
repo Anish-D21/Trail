@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { useToast } from './ToastContext';
+import { useAuth } from './AuthContext';
 
 const FocusTimerContext = createContext(null);
 
@@ -33,6 +34,7 @@ function playGentleChime() {
 
 export function FocusTimerProvider({ children }) {
   const { addToast } = useToast();
+  const { user } = useAuth();
   const [mode, setMode] = useState('focus'); // 'focus' | 'break'
   const [secondsLeft, setSecondsLeft] = useState(FOCUS_SECONDS);
   const [isRunning, setIsRunning] = useState(false);
@@ -41,6 +43,16 @@ export function FocusTimerProvider({ children }) {
   const [completedSessions, setCompletedSessions] = useState(0);
   const modeRef = useRef(mode);
   modeRef.current = mode;
+
+  // Reset timer state whenever the signed-in user changes or logs out
+  useEffect(() => {
+    setIsRunning(false);
+    setIsExpanded(false);
+    setAttachedCheckpoint(null);
+    setCompletedSessions(0);
+    setMode('focus');
+    setSecondsLeft(FOCUS_SECONDS);
+  }, [user?.id]);
 
   useEffect(() => {
     if (!isRunning) return undefined;

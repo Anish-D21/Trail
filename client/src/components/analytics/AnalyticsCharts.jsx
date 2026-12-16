@@ -33,6 +33,7 @@ function CustomTooltip({ active, payload, label }) {
 
 export function VelocityChart({ data = [] }) {
   const [chartType, setChartType] = useState('area');
+  const hasAnyCompletions = data.some((d) => (d.completed || 0) > 0);
 
   return (
     <div className="card-surface p-4 sm:p-6">
@@ -72,7 +73,12 @@ export function VelocityChart({ data = [] }) {
         </div>
       </div>
 
-      <div className="h-56 sm:h-64 w-full">
+      {!hasAnyCompletions ? (
+        <div className="h-56 sm:h-64 flex items-center justify-center text-xs text-slate-400 text-center px-4">
+          Complete checkpoints to see your 14-day completion velocity
+        </div>
+      ) : (
+        <div className="h-56 sm:h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
           {chartType === 'area' ? (
             <AreaChart data={data} margin={{ top: 6, right: 8, left: -24, bottom: 0 }}>
@@ -135,7 +141,8 @@ export function VelocityChart({ data = [] }) {
             </BarChart>
           )}
         </ResponsiveContainer>
-      </div>
+        </div>
+      )}
     </div>
   );
 }

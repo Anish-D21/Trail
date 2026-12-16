@@ -57,6 +57,18 @@ export function RoadmapsPage({
   }, [fetchList, refreshTrigger]);
 
   const isHistory = mode === 'history';
+  const searchLower = search.trim().toLowerCase();
+  const filteredCompletions = recentCompletions.filter((item) => {
+    if (categoryFilter !== 'all' && item.category !== categoryFilter) {
+      return false;
+    }
+    if (searchLower) {
+      const inTitle = (item.title || '').toLowerCase().includes(searchLower);
+      const inRoadmap = (item.roadmapTitle || '').toLowerCase().includes(searchLower);
+      return inTitle || inRoadmap;
+    }
+    return true;
+  });
 
   return (
     <div className="space-y-5 sm:space-y-6">
@@ -191,50 +203,56 @@ export function RoadmapsPage({
       )}
 
       {/* Historical Completion Audit Log (in Completed History tab) */}
-      {isHistory && recentCompletions.length > 0 && (
+      {isHistory && (
         <div className="card-surface p-4 sm:p-6">
           <div className="mb-4">
             <h2 className="text-base font-bold text-slate-900">
               Checkpoint Completion Log
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Timestamped record of your finished checkpoints across all trails
+              Timestamped record of your finished checkpoints across your trails
             </p>
           </div>
-          <div className="divide-y divide-slate-100">
-            {recentCompletions.map((item) => {
-              const cat = CATEGORY_STYLES[item.category] || CATEGORY_STYLES.Personal;
-              return (
-                <div
-                  key={item.id}
-                  className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2"
-                >
-                  <div className="flex items-start gap-3 min-w-0">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
-                    <div className="min-w-0">
-                      <Link
-                        to={`/roadmaps/${item.roadmapId}`}
-                        className="text-sm font-semibold text-slate-900 hover:text-indigo-600 transition-colors"
-                      >
-                        {item.title}
-                      </Link>
-                      <div className="flex flex-wrap items-center gap-2 mt-0.5 text-xs text-slate-500">
-                        <span>{item.roadmapTitle}</span>
-                        <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${cat.badge}`}
+          {filteredCompletions.length === 0 ? (
+            <p className="text-sm text-slate-500 py-6 text-center">
+              No completed checkpoints recorded yet.
+            </p>
+          ) : (
+            <div className="divide-y divide-slate-100">
+              {filteredCompletions.map((item) => {
+                const cat = CATEGORY_STYLES[item.category] || CATEGORY_STYLES.Personal;
+                return (
+                  <div
+                    key={item.id}
+                    className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2"
+                  >
+                    <div className="flex items-start gap-3 min-w-0">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                      <div className="min-w-0">
+                        <Link
+                          to={`/roadmaps/${item.roadmapId}`}
+                          className="text-sm font-semibold text-slate-900 hover:text-indigo-600 transition-colors"
                         >
-                          {item.category}
-                        </span>
+                          {item.title}
+                        </Link>
+                        <div className="flex flex-wrap items-center gap-2 mt-0.5 text-xs text-slate-500">
+                          <span>{item.roadmapTitle}</span>
+                          <span
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${cat.badge}`}
+                          >
+                            {item.category}
+                          </span>
+                        </div>
                       </div>
                     </div>
+                    <span className="text-xs font-medium text-slate-500 shrink-0 pl-7 sm:pl-0">
+                      {formatDateTime(item.completedAt)}
+                    </span>
                   </div>
-                  <span className="text-xs font-medium text-slate-500 shrink-0 pl-7 sm:pl-0">
-                    {formatDateTime(item.completedAt)}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
     </div>
