@@ -12,6 +12,12 @@
     background-color: #f8fafc;
     color: #0f172a;
   }
+
+  html.dark body {
+    background-color: #0b1120;
+    color: #f8fafc;
+    color-scheme: dark;
+  }
 }
 
 @layer utilities {
@@ -21,12 +27,18 @@
     animation: shimmer 1.6s infinite linear;
   }
 
+  html.dark .skeleton-shimmer {
+    background: linear-gradient(90deg, #111827 25%, #1e293b 50%, #111827 75%);
+    background-size: 800px 100%;
+    animation: shimmer 1.6s infinite linear;
+  }
+
   .card-surface {
-    @apply bg-white border border-slate-200/90 rounded-2xl shadow-soft;
+    @apply bg-white dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-soft;
   }
 
   .card-hover {
-    @apply transition-all duration-200 hover:border-slate-300/90 hover:shadow-elevated;
+    @apply transition-all duration-200 hover:border-slate-300/90 dark:hover:border-slate-700 hover:shadow-elevated;
   }
 }
 
@@ -47,4 +59,12 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
 }

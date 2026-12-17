@@ -57,7 +57,7 @@ export function DashboardPage({ onOpenNewRoadmap, refreshTrigger }) {
       value: kpis.completedCheckpoints ?? 0,
       sub: `of ${kpis.totalCheckpoints ?? 0} total`,
       icon: CheckCircle2,
-      iconBg: 'bg-emerald-50 text-emerald-600',
+      iconBg: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
     },
     {
       label: 'Completion Rate',
@@ -66,7 +66,7 @@ export function DashboardPage({ onOpenNewRoadmap, refreshTrigger }) {
         kpis.activeRoadmapsCount === 1 ? '' : 's'
       }`,
       icon: TrendingUp,
-      iconBg: 'bg-indigo-50 text-indigo-600',
+      iconBg: 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400',
     },
     {
       label: 'Current Streak',
@@ -76,14 +76,14 @@ export function DashboardPage({ onOpenNewRoadmap, refreshTrigger }) {
           ? 'Active daily streak'
           : 'Complete 1 task to start',
       icon: Flame,
-      iconBg: 'bg-amber-50 text-amber-600',
+      iconBg: 'bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400',
     },
     {
       label: 'Trails Completed',
       value: kpis.completedRoadmapsCount ?? 0,
       sub: `of ${kpis.totalRoadmapsCount ?? 0} total trails`,
       icon: Trophy,
-      iconBg: 'bg-slate-100 text-slate-700',
+      iconBg: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300',
     },
   ];
 
@@ -92,10 +92,10 @@ export function DashboardPage({ onOpenNewRoadmap, refreshTrigger }) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
             Welcome back, {firstName}
           </h1>
-          <p className="mt-1 text-xs sm:text-sm text-slate-500">
+          <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
             Keep stepping forward—every completed checkpoint brings your destination closer.
           </p>
         </div>
@@ -103,14 +103,14 @@ export function DashboardPage({ onOpenNewRoadmap, refreshTrigger }) {
         <button
           type="button"
           onClick={onOpenNewRoadmap}
-          className="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-all active:scale-[0.98]"
+          className="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white text-sm font-semibold shadow-sm transition-all active:scale-[0.98]"
         >
-          <Plus className="w-4 h-4 text-emerald-400" />
+          <Plus className="w-4 h-4 text-emerald-400 dark:text-emerald-200" />
           New Trail
         </button>
       </div>
 
-      {/* KPI Cards (2x2 on mobile, 4-col on lg) */}
+      {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {statCards.map((card, idx) => {
           const Icon = card.icon;
@@ -123,7 +123,7 @@ export function DashboardPage({ onOpenNewRoadmap, refreshTrigger }) {
               className="card-surface p-4 sm:p-5"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] sm:text-xs font-semibold text-slate-500 truncate">
+                <span className="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 truncate">
                   {card.label}
                 </span>
                 <div
@@ -132,10 +132,10 @@ export function DashboardPage({ onOpenNewRoadmap, refreshTrigger }) {
                   <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
               </div>
-              <div className="mt-2.5 sm:mt-3 text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              <div className="mt-2.5 sm:mt-3 text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                 {card.value}
               </div>
-              <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-slate-500 truncate">
+              <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
                 {card.sub}
               </p>
             </motion.div>
@@ -148,16 +148,16 @@ export function DashboardPage({ onOpenNewRoadmap, refreshTrigger }) {
         <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-slate-900">
+              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                 Active Trails
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Tap a trail to view its Start-to-Goal checkpoint path
               </p>
             </div>
             <Link
               to="/roadmaps"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300"
             >
               View all
               <ArrowRight className="w-3.5 h-3.5" />
@@ -166,21 +166,21 @@ export function DashboardPage({ onOpenNewRoadmap, refreshTrigger }) {
 
           {roadmaps.length === 0 ? (
             <div className="card-surface p-8 sm:p-10 text-center">
-              <div className="mx-auto w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3">
+              <div className="mx-auto w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
                 <Compass className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">
                 No active trails yet
               </h3>
-              <p className="mt-1 text-sm text-slate-500 max-w-sm mx-auto">
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
                 Create a new goal trail to map your starting point, checkpoints, and final destination.
               </p>
               <button
                 type="button"
                 onClick={onOpenNewRoadmap}
-                className="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors"
+                className="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-sm font-semibold hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors"
               >
-                <Plus className="w-4 h-4 text-emerald-400" />
+                <Plus className="w-4 h-4 text-emerald-400 dark:text-emerald-200" />
                 Create Your First Trail
               </button>
             </div>
@@ -202,19 +202,19 @@ export function DashboardPage({ onOpenNewRoadmap, refreshTrigger }) {
 
           <div className="card-surface p-5">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-bold text-slate-900">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                 Recent Milestones
               </h3>
               <Link
                 to="/analytics"
-                className="text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+                className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300"
               >
                 Analytics
               </Link>
             </div>
 
             {!analytics?.recentCompletions?.length ? (
-              <p className="text-xs text-slate-500 py-4 text-center">
+              <p className="text-xs text-slate-500 dark:text-slate-400 py-4 text-center">
                 Completed checkpoints will appear here.
               </p>
             ) : (
@@ -225,14 +225,14 @@ export function DashboardPage({ onOpenNewRoadmap, refreshTrigger }) {
                     to={`/roadmaps/${item.roadmapId}`}
                     className="flex items-start gap-2.5 group"
                   >
-                    <div className="w-6 h-6 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-6 h-6 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
                       <Trophy className="w-3 h-3" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-semibold text-slate-800 group-hover:text-indigo-600 truncate transition-colors">
+                      <p className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 truncate transition-colors">
                         {item.title}
                       </p>
-                      <p className="text-[11px] text-slate-500 truncate">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                         {item.roadmapTitle} · {formatDateTime(item.completedAt)}
                       </p>
                     </div>

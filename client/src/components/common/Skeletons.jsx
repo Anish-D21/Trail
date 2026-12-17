@@ -15,7 +15,7 @@ export function DashboardSkeleton() {
         <SkeletonBox className="h-10 w-36" />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="card-surface p-5 space-y-3">
             <SkeletonBox className="h-4 w-24" />
@@ -73,7 +73,7 @@ export function TimelineSkeleton() {
 export function AnalyticsSkeleton() {
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="card-surface p-5 space-y-3">
             <SkeletonBox className="h-4 w-28" />

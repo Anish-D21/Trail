@@ -65,7 +65,7 @@ export function JourneyTimeline({
       {/* START NODE */}
       <div className="relative flex items-start gap-3 sm:gap-4 pb-5 sm:pb-6">
         <div
-          className="absolute left-4 sm:left-5 top-8 sm:top-10 bottom-0 w-0.5 bg-slate-200"
+          className="absolute left-4 sm:left-5 top-8 sm:top-10 bottom-0 w-0.5 bg-slate-200 dark:bg-slate-800"
           aria-hidden="true"
         >
           <motion.div
@@ -76,20 +76,20 @@ export function JourneyTimeline({
           />
         </div>
 
-        <div className="relative z-10 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-sm ring-4 ring-emerald-50 shrink-0">
+        <div className="relative z-10 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-sm ring-4 ring-emerald-50 dark:ring-emerald-500/20 shrink-0">
           <MapPin className="w-4 h-4" />
         </div>
 
-        <div className="flex-1 min-w-0 bg-white border border-slate-200/90 rounded-2xl px-4 sm:px-5 py-3 sm:py-3.5 shadow-soft flex flex-wrap items-center justify-between gap-2">
+        <div className="flex-1 min-w-0 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl px-4 sm:px-5 py-3 sm:py-3.5 shadow-soft flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
-            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
               Start Node
             </span>
-            <h3 className="text-sm font-bold text-slate-900 truncate">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
               {roadmap.startLabel || 'Day 1 / Starting Point'}
             </h3>
           </div>
-          <span className="text-[11px] sm:text-xs text-slate-500">
+          <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
             Started {formatShortDate(roadmap.createdAt)}
           </span>
         </div>
@@ -99,25 +99,25 @@ export function JourneyTimeline({
       {checkpoints.length === 0 ? (
         <div className="relative flex items-center gap-3 sm:gap-4 pb-5 sm:pb-6">
           <div
-            className="absolute left-4 sm:left-5 top-0 bottom-0 w-0.5 bg-slate-200"
+            className="absolute left-4 sm:left-5 top-0 bottom-0 w-0.5 bg-slate-200 dark:bg-slate-800"
             aria-hidden="true"
           />
-          <div className="relative z-10 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-slate-100 border-2 border-dashed border-slate-300 flex items-center justify-center shrink-0">
+          <div className="relative z-10 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center shrink-0">
             <Plus className="w-4 h-4 text-slate-400" />
           </div>
-          <div className="flex-1 bg-white border border-dashed border-slate-300 rounded-2xl p-5 sm:p-6 text-center">
-            <p className="text-sm font-semibold text-slate-700">
+          <div className="flex-1 bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-5 sm:p-6 text-center">
+            <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
               No checkpoints on this trail yet
             </p>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               Break your goal into concrete, achievable steps.
             </p>
             <button
               type="button"
               onClick={onAddCheckpoint}
-              className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors"
+              className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors"
             >
-              <Plus className="w-3.5 h-3.5 text-emerald-400" />
+              <Plus className="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-200" />
               Add First Checkpoint
             </button>
           </div>
@@ -138,7 +138,7 @@ export function JourneyTimeline({
                 <div
                   className={
                     mobile
-                      ? 'flex sm:hidden items-center justify-between pt-3 mt-3 border-t border-slate-100'
+                      ? 'flex sm:hidden items-center justify-between pt-3 mt-3 border-t border-slate-100 dark:border-slate-800'
                       : 'hidden sm:flex items-center gap-1 shrink-0'
                   }
                 >
@@ -147,7 +147,7 @@ export function JourneyTimeline({
                       <button
                         type="button"
                         onClick={() => onAttachTimer(cp)}
-                        className="inline-flex items-center gap-1 p-2 sm:p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition-colors text-xs font-medium"
+                        className="inline-flex items-center gap-1 p-2 sm:p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/15 transition-colors text-xs font-medium"
                         title="Start 25m focus session on this checkpoint"
                       >
                         <Timer className="w-4 h-4" />
@@ -158,7 +158,7 @@ export function JourneyTimeline({
                       type="button"
                       onClick={() => moveByIndex(index, index - 1)}
                       disabled={index === 0}
-                      className="p-2 sm:p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                      className="p-2 sm:p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none transition-colors"
                       title="Move up"
                     >
                       <ArrowUp className="w-4 h-4" />
@@ -167,7 +167,7 @@ export function JourneyTimeline({
                       type="button"
                       onClick={() => moveByIndex(index, index + 1)}
                       disabled={index === checkpoints.length - 1}
-                      className="p-2 sm:p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                      className="p-2 sm:p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none transition-colors"
                       title="Move down"
                     >
                       <ArrowDown className="w-4 h-4" />
@@ -177,7 +177,7 @@ export function JourneyTimeline({
                     <button
                       type="button"
                       onClick={() => onEditCheckpoint(cp)}
-                      className="p-2 sm:p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                      className="p-2 sm:p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                       title="Edit checkpoint"
                     >
                       <Pencil className="w-4 h-4" />
@@ -185,7 +185,7 @@ export function JourneyTimeline({
                     <button
                       type="button"
                       onClick={() => onDeleteCheckpoint(cp)}
-                      className="p-2 sm:p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                      className="p-2 sm:p-1.5 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/15 transition-colors"
                       title="Delete checkpoint"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -220,7 +220,7 @@ export function JourneyTimeline({
                 >
                   {/* Vertical Spine Connector */}
                   <div
-                    className="absolute left-4 sm:left-5 top-0 bottom-0 w-0.5 bg-slate-200"
+                    className="absolute left-4 sm:left-5 top-0 bottom-0 w-0.5 bg-slate-200 dark:bg-slate-800"
                     aria-hidden="true"
                   >
                     <motion.div
@@ -247,7 +247,7 @@ export function JourneyTimeline({
                     className={`relative z-10 mt-3 w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center border-2 transition-all shrink-0 ${
                       cp.isCompleted
                         ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm shadow-emerald-500/25'
-                        : 'bg-white border-slate-300 text-slate-500 hover:border-emerald-500 hover:text-emerald-600'
+                        : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-300 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400'
                     }`}
                   >
                     {cp.isCompleted ? (
@@ -267,16 +267,16 @@ export function JourneyTimeline({
                   <div
                     className={`flex-1 min-w-0 rounded-2xl border p-4 sm:p-5 transition-all ${
                       isDragTarget
-                        ? 'border-indigo-400 ring-2 ring-indigo-500/20 bg-indigo-50/30'
+                        ? 'border-indigo-400 ring-2 ring-indigo-500/25 bg-indigo-50/30 dark:bg-indigo-500/10'
                         : cp.isCompleted
-                        ? 'bg-slate-50/80 border-emerald-200/80'
-                        : 'bg-white border-slate-200/90 shadow-soft hover:border-slate-300 hover:shadow-elevated'
+                        ? 'bg-slate-50/80 dark:bg-slate-900/60 border-emerald-200/80 dark:border-emerald-500/25'
+                        : 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 shadow-soft hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-elevated'
                     } ${draggedId === cp._id ? 'opacity-60' : ''}`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-start gap-2.5 min-w-0 flex-1">
                         <span
-                          className="mt-0.5 text-slate-300 hover:text-slate-500 cursor-grab active:cursor-grabbing hidden sm:inline-flex"
+                          className="mt-0.5 text-slate-300 dark:text-slate-600 hover:text-slate-500 dark:hover:text-slate-400 cursor-grab active:cursor-grabbing hidden sm:inline-flex"
                           title="Drag to reorder"
                         >
                           <GripVertical className="w-4 h-4" />
@@ -286,8 +286,8 @@ export function JourneyTimeline({
                             onClick={() => onToggleCheckpoint(cp._id)}
                             className={`text-sm sm:text-base font-semibold cursor-pointer transition-colors leading-snug ${
                               cp.isCompleted
-                                ? 'line-through text-slate-400'
-                                : 'text-slate-900 hover:text-indigo-700'
+                                ? 'line-through text-slate-400 dark:text-slate-500'
+                                : 'text-slate-900 dark:text-slate-100 hover:text-indigo-700 dark:hover:text-indigo-400'
                             }`}
                           >
                             {cp.title}
@@ -296,7 +296,9 @@ export function JourneyTimeline({
                           {cp.notes && (
                             <p
                               className={`mt-1.5 text-xs sm:text-sm leading-relaxed ${
-                                cp.isCompleted ? 'text-slate-400' : 'text-slate-600'
+                                cp.isCompleted
+                                  ? 'text-slate-400 dark:text-slate-500'
+                                  : 'text-slate-600 dark:text-slate-400'
                               }`}
                             >
                               {cp.notes}
@@ -315,14 +317,14 @@ export function JourneyTimeline({
                             </span>
 
                             {cp.dueDate && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                                 <Calendar className="w-3 h-3 text-slate-400" />
                                 Due {formatShortDate(cp.dueDate)}
                               </span>
                             )}
 
                             {cp.isCompleted && cp.completedAt && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/30">
                                 <Check className="w-3 h-3" />
                                 Done {formatDateTime(cp.completedAt)}
                               </span>
@@ -350,44 +352,43 @@ export function JourneyTimeline({
         <div
           className={`relative z-10 w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 transition-all ${
             isAllDone
-              ? 'bg-emerald-600 text-white ring-4 ring-emerald-100 shadow-md shadow-emerald-500/20'
-              : 'bg-indigo-600 text-white ring-4 ring-indigo-50 shadow-sm'
+              ? 'bg-emerald-600 text-white ring-4 ring-emerald-100 dark:ring-emerald-500/25 shadow-md shadow-emerald-500/20'
+              : 'bg-indigo-600 text-white ring-4 ring-indigo-50 dark:ring-indigo-500/20 shadow-sm'
           }`}
         >
           {isAllDone ? <Trophy className="w-4 h-4" /> : <Flag className="w-4 h-4" />}
         </div>
 
-        <motion.div
-          animate={{
-            borderColor: isAllDone ? '#A7F3D0' : '#E2E8F0',
-          }}
+        <div
           className={`flex-1 min-w-0 rounded-2xl border px-4 sm:px-5 py-3.5 sm:py-4 transition-colors ${
             isAllDone
-              ? 'bg-gradient-to-r from-emerald-50/90 to-white border-emerald-200 shadow-soft'
-              : 'bg-white border-slate-200/90 shadow-soft'
+              ? 'bg-gradient-to-r from-emerald-50/90 to-white dark:from-emerald-500/15 dark:to-slate-900 border-emerald-200 dark:border-emerald-500/35 shadow-soft'
+              : 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 shadow-soft'
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="min-w-0">
               <span
                 className={`text-[10px] sm:text-[11px] font-bold uppercase tracking-wider ${
-                  isAllDone ? 'text-emerald-700' : 'text-indigo-600'
+                  isAllDone
+                    ? 'text-emerald-700 dark:text-emerald-400'
+                    : 'text-indigo-600 dark:text-indigo-400'
                 }`}
               >
                 {isAllDone ? 'Destination Reached' : 'Final Goal Node'}
               </span>
-              <h3 className="text-sm sm:text-base font-bold text-slate-900 truncate">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 truncate">
                 {roadmap.targetGoalLabel || 'Final Destination'}
               </h3>
             </div>
 
             <div>
               {isAllDone && roadmap.completedAt ? (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300">
                   Completed {formatShortDate(roadmap.completedAt)}
                 </span>
               ) : (
-                <span className="text-xs font-medium text-slate-500">
+                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   {progressPercent}% reached
                   {roadmap.targetDate
                     ? ` · Target ${formatShortDate(roadmap.targetDate)}`
@@ -396,7 +397,7 @@ export function JourneyTimeline({
               )}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

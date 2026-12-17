@@ -6,6 +6,7 @@ import {
   Navigate,
   useNavigate,
 } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider, useToast } from './context/ToastContext';
 import { FocusTimerProvider } from './context/FocusTimerContext';
@@ -29,7 +30,7 @@ function ProtectedWorkspace() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] p-6 sm:p-10 max-w-6xl mx-auto">
+      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] p-6 sm:p-10 max-w-6xl mx-auto">
         <DashboardSkeleton />
       </div>
     );
@@ -100,17 +101,19 @@ function ProtectedWorkspace() {
 export default function App() {
   return (
     <BrowserRouter>
-      <ToastProvider>
-        <AuthProvider>
-          <FocusTimerProvider>
-            <ServerWakeBanner />
-            <Routes>
-              <Route path="/auth" element={<AuthPage />} />
-              <Route path="/*" element={<ProtectedWorkspace />} />
-            </Routes>
-          </FocusTimerProvider>
-        </AuthProvider>
-      </ToastProvider>
+      <ThemeProvider>
+        <ToastProvider>
+          <AuthProvider>
+            <FocusTimerProvider>
+              <ServerWakeBanner />
+              <Routes>
+                <Route path="/auth" element={<AuthPage />} />
+                <Route path="/*" element={<ProtectedWorkspace />} />
+              </Routes>
+            </FocusTimerProvider>
+          </AuthProvider>
+        </ToastProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

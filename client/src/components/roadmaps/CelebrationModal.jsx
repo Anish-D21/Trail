@@ -24,24 +24,23 @@ export function CelebrationModal({ isOpen, roadmap, onClose }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-[3px]"
+            className="fixed inset-0 bg-slate-950/65 backdrop-blur-[3px]"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.9, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 10 }}
             transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-            className="relative z-10 w-full max-w-md bg-white rounded-3xl border border-emerald-200 shadow-elevated p-7 text-center overflow-hidden"
+            className="relative z-10 w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-emerald-200 dark:border-emerald-500/30 shadow-elevated p-7 text-center overflow-hidden"
           >
             <button
               type="button"
               onClick={onClose}
-              className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+              className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
             >
               <X className="w-4 h-4" />
             </button>
 
-            {/* Subtle celebratory burst */}
             <div className="relative mx-auto w-20 h-20 flex items-center justify-center mb-5">
               {PARTICLES.map((p, idx) => (
                 <motion.span
@@ -63,32 +62,34 @@ export function CelebrationModal({ isOpen, roadmap, onClose }) {
               </motion.div>
             </div>
 
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30">
               <Sparkles className="w-3.5 h-3.5" />
               100% Trail Completed
             </span>
 
-            <h3 className="mt-3 text-xl font-bold text-slate-900">
+            <h3 className="mt-3 text-xl font-bold text-slate-900 dark:text-white">
               Destination Reached!
             </h3>
-            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               You completed every checkpoint on{' '}
-              <span className="font-semibold text-slate-900">{roadmap.title}</span>.
-              It has been logged to your Completed History.
+              <span className="font-semibold text-slate-900 dark:text-white">
+                {roadmap.title}
+              </span>
+              . It has been logged to your Completed History.
             </p>
 
             <div className="mt-6 flex flex-col sm:flex-row gap-2.5">
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
               >
                 Stay on Trail
               </button>
               <Link
                 to="/history"
                 onClick={onClose}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors"
               >
                 Completed History
                 <ArrowRight className="w-4 h-4" />

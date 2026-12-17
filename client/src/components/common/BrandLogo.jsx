@@ -7,7 +7,7 @@ export function BrandLogo({ size = 'md', showTagline = false }) {
   return (
     <div className="flex items-center gap-2.5 select-none">
       <div
-        className={`${iconSize} rounded-xl bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950 flex items-center justify-center shadow-sm ring-1 ring-slate-900/10`}
+        className={`${iconSize} rounded-xl bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950 flex items-center justify-center shadow-sm ring-1 ring-slate-900/10 dark:ring-white/15`}
       >
         <svg
           viewBox="0 0 32 32"
@@ -40,11 +40,11 @@ export function BrandLogo({ size = 'md', showTagline = false }) {
         </svg>
       </div>
       <div className="flex flex-col leading-none">
-        <span className={`${textSize} font-bold tracking-tight text-slate-900`}>
+        <span className={`${textSize} font-bold tracking-tight text-slate-900 dark:text-white`}>
           Trail
         </span>
         {showTagline && (
-          <span className="text-[11px] font-medium text-slate-500 mt-0.5">
+          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
             Milestone Flow
           </span>
         )}
